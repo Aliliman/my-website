@@ -32,10 +32,10 @@ const size = file => {
   } catch { /* unknown photo type: the page still works */ }
   return null;
 };
-const picture = w => {
-  if (!w.photo) return '';
-  const s = w.dim;
-  return `<img src="${src(w.photo)}"${s ? ` width="${s[0]}" height="${s[1]}"` : ''} alt="${esc(w.photo_description)}">`;
+const picture = (photo, about) => {
+  if (!photo) return '';
+  const s = size(photo);
+  return `<img src="${src(photo)}"${s ? ` width="${s[0]}" height="${s[1]}"` : ''} alt="${esc(about)}">`;
 };
 
 // Photo size and place on the page, chosen in the form.
@@ -105,9 +105,10 @@ const media = l => {
 
 // The movable pieces of a show page: [name, html]
 const pieces = w => [
-  ['photo', picture(w)],
+  ['photo', picture(w.photo, w.photo_description)],
   ['text', line(w.text)],
   ['place', line([w.place, w.year].filter(Boolean).join(', '))],
+  ...(w.more_photos || []).filter(p => p && p.photo).map((p, i) => [`photo${i + 2}`, picture(p.photo, p.description)]),
   ...(w.links || []).filter(Boolean).map((l, i) => [`media${i + 1}`, media(l)]),
   ['credits', w.credits ? `<details><summary>credits</summary>${esc(w.credits).replace(/\n/g, '<br>')}</details>` : ''],
 ].filter(p => p[1]);
