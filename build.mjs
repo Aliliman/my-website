@@ -46,7 +46,7 @@ const box = w => {
   return `<div class="box ${WIDTH[w.photo_size] || 'large'} ${place}"${w.dim ? ` style="--r:${(w.dim[0] / w.dim[1]).toFixed(3)}"` : ''}>`;
 };
 
-const seen = new Set(['about', 'index', '404', 'images']);
+const seen = new Set(['about', 'edit', 'index', '404', 'images']);
 for (const w of works) {
   const base = slug(w.title) || 'work';
   w.name = base;
@@ -95,12 +95,43 @@ const player = raw => {
   if (pasted && PLAYERS.test(u.hostname)) return u.hostname.includes('soundcloud') || u.hostname.includes('spotify') ? sound(u.href, 166) : film(u.href);
   return null;
 };
-const link1 = l => {
+const media = l => {
   const url = /^https?:\/\//i.test(l.url || '') ? l.url.trim() : '';
-  const x = player(l.url), text = url && `<p><a href="${esc(url)}">${esc(l.label || url)}</a></p>\n`;
-  if (!x) return text;
-  if (x.kind === 'file') return `<${x.tag} class="${x.tag}" controls preload="metadata" src="${esc(x.src)}"></${x.tag}>\n${text}`;
-  return `<iframe class="${x.kind}" src="${esc(x.src)}"${x.h ? ` height="${x.h}"` : ''} title="${esc(l.label || 'player')}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>\n${text}`;
+  const x = player(l.url);
+  if (!x) return url && `<p><a href="${esc(url)}">${esc(l.label || url)}</a></p>`;
+  if (x.kind === 'file') return `<${x.tag} class="${x.tag}" controls preload="metadata" src="${esc(x.src)}"></${x.tag}>`;
+  return `<iframe class="${x.kind}" src="${esc(x.src)}"${x.h ? ` height="${x.h}"` : ''} title="${esc(l.label || 'player')}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+};
+
+// The movable pieces of a show page: [name, html]
+const pieces = w => [
+  ['photo', picture(w)],
+  ['text', line(w.text)],
+  ['place', line([w.place, w.year].filter(Boolean).join(', '))],
+  ...(w.links || []).filter(Boolean).map((l, i) => [`media${i + 1}`, media(l)]),
+  ['credits', w.credits ? `<details><summary>credits</summary>${esc(w.credits).replace(/\n/g, '<br>')}</details>` : ''],
+].filter(p => p[1]);
+
+// Layout made on the drag page, e.g. "photo 0 0 60 | text 62 3 30 1.5" (left, top, width, text size)
+const readLayout = v => {
+  const m = new Map();
+  for (const part of String(v || '').split('|')) {
+    const [name, ...n] = part.trim().split(/\s+/), [x, y, width, size = 1] = n.map(Number);
+    if (/^[a-z]+\d*$/.test(name) && n.length >= 3 && [x, y, width, size].every(Number.isFinite) && width > 0)
+      m.set(name, { x, y, width, size, z: m.size + 1 });
+  }
+  return m;
+};
+const item = ([name, html], l) =>
+  `<div class="item" data-name="${name}"${l ? ` style="--x:${l.x};--y:${l.y};--w:${l.width};--s:${l.size};z-index:${l.z}"` : ''}>${html.trim()}</div>`;
+const body = w => {
+  const all = pieces(w), at = readLayout(w.layout);
+  const placed = all.filter(p => at.has(p[0])).sort((a, b) => at.get(a[0]).y - at.get(b[0]).y || at.get(a[0]).x - at.get(b[0]).x);
+  const open = box(w);
+  if (!placed.length) return `${open}\n${all.map(p => item(p)).join('\n')}\n</div>`;
+  const rest = all.filter(p => !at.has(p[0]));
+  return `<div class="stage">\n${placed.map(p => item(p, at.get(p[0]))).join('\n')}\n</div>${
+    rest.length ? `\n<div class="box small left rest">\n${rest.map(p => item(p)).join('\n')}\n</div>` : ''}`;
 };
 
 const root = slug(site.name);
@@ -129,18 +160,15 @@ const path = name => `<div class="path">
 const show = (w, i) => {
   const next = works[(i + 1) % works.length];
   return shell(`${w.title} — ${site.name}`, w.text || site.about, `${path(w.name)}
-<section>
-${box(w)}
-${picture(w)}
-${line(w.text)}${line([w.place, w.year].filter(Boolean).join(', '))}${(w.links || []).filter(Boolean).map(link1).join('')}${
-  w.credits ? `<details><summary>credits</summary>${esc(w.credits).replace(/\n/g, '<br>')}</details>` : ''}
-</div>
+<section id="show" data-layout="${esc(w.layout)}" data-title="${esc(w.title)}">
+${body(w)}
 </section>
 <nav class="foot">
 <hr>
 <a href="/">../</a>${next !== w ? `
 <a href="${link(next.id)}">next: ${esc(next.name)}/</a>` : ''}
-</nav>`);
+</nav>
+<script>if(location.hash==='#edit'){const s=document.createElement('script');s.src='/edit.js';document.body.append(s)}</script>`);
 };
 
 const front = works.find(w => w.front && w.photo) || works.find(w => w.photo);
@@ -168,16 +196,22 @@ ${line(site.about)}${site.email ? `<p><a href="mailto:${esc(site.email)}">${esc(
 <a href="/">../</a>
 </nav>`);
 
+const edit = shell('Edit', '', `<meta name="robots" content="noindex">
+${path('edit')}
+<section><p>Pick a page, then drag things around.</p>
+${works.map(w => `<p><a href="${link(w.id)}#edit">${esc(w.name)}/</a></p>`).join('\n')}</section>`);
+
 const lost = shell('404', '', `${path('404')}
 <section><p>Nothing here.</p><p><a href="/">../</a></p></section>`);
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 cpSync('images', 'dist/images', { recursive: true });
-for (const f of ['style.css', 'pixels.js']) cpSync(f, `dist/${f}`);
+for (const f of ['style.css', 'pixels.js', 'edit.js']) cpSync(f, `dist/${f}`);
 writeFileSync('dist/index.html', home);
 writeFileSync('dist/about.html', about);
 writeFileSync('dist/404.html', lost);
+writeFileSync('dist/edit.html', edit);
 works.forEach((w, i) => writeFileSync(`dist/${w.id}.html`, show(w, i)));
 // Old Squarespace addresses that changed
 writeFileSync('dist/_redirects', '/new-page-1 / 301\n/hostage-icberg-x /hostage-iceberg-x 301\n');
