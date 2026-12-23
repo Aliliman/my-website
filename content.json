@@ -8,7 +8,7 @@
       "year": "2024",
       "photo": "/images/distant-metal.jpg",
       "photo_description": "A figure in the dark, red light and smoke behind",
-      "focus": "center",
+      "focus": "right",
       "front": false,
       "text": "A landscape musical, beneath the open sky.",
       "place": "Work in process, Studio Saint Remy",
@@ -27,9 +27,7 @@
       "photo_description": "Hand-painted coloured letters on a white wall",
       "focus": "center",
       "front": false,
-      "text": "",
       "place": "Ta’ar Gallery",
-      "links": [],
       "credits": "Curators: Omer Sheizaf and Yoav Weinfeld"
     },
     {
@@ -74,9 +72,7 @@
       "focus": "center",
       "front": false,
       "text": "A LARP to transport a massive iceberg across the Arctic Ocean.",
-      "place": "P44, Copenhagen, with Jonathan Omer Mizrahi",
-      "links": [],
-      "credits": ""
+      "place": "P44, Copenhagen, with Jonathan Omer Mizrahi"
     },
     {
       "title": "Kaunas Wi-Fi",
@@ -86,9 +82,7 @@
       "focus": "right",
       "front": false,
       "text": "A TEMPLE WITH A MYSTERIOUS PRINTER.",
-      "place": "Kaunas National Theatre",
-      "links": [],
-      "credits": ""
+      "place": "Kaunas National Theatre"
     },
     {
       "title": "Zula 2000",
