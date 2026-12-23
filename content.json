@@ -1,0 +1,111 @@
+{
+  "name": "Ariel Sereni Brown",
+  "about": "Ariel Sereni Brown (b. New York, 1994) is a theater maker.",
+  "email": "arielbrown14@gmail.com",
+  "works": [
+    {
+      "title": "Distant Metal",
+      "year": "2024",
+      "photo": "/images/distant-metal.jpg",
+      "photo_description": "A figure in the dark, red light and smoke behind",
+      "focus": "center",
+      "front": false,
+      "text": "A landscape musical, beneath the open sky.",
+      "place": "Work in process, Studio Saint Remy",
+      "links": [
+        {
+          "label": "video 0:49",
+          "url": "https://vimeo.com/957710083/ec1ed5d974"
+        }
+      ],
+      "credits": "In collaboration with Amos and Yoel Peled, Lilla Roma Weisellberg, Horror Rimer and Maarten Keus"
+    },
+    {
+      "title": "City City Bang Bang",
+      "year": "2023",
+      "photo": "/images/city-city-bang-bang.jpg",
+      "photo_description": "Hand-painted coloured letters on a white wall",
+      "focus": "center",
+      "front": false,
+      "text": "",
+      "place": "Ta’ar Gallery",
+      "links": [],
+      "credits": "Curators: Omer Sheizaf and Yoav Weinfeld"
+    },
+    {
+      "title": "The Water Boy and The Water",
+      "year": "2022",
+      "photo": "/images/water-boy.jpg",
+      "photo_description": "Two hand-held masks poking through a green theater curtain",
+      "focus": "center",
+      "front": false,
+      "text": "A tiny puppet theater without puppets.",
+      "place": "Hazira Performance Art Arena",
+      "links": [
+        {
+          "label": "soundtrack",
+          "url": "https://besedergamoor.bandcamp.com/album/water-boy-and-the-water-ost"
+        }
+      ],
+      "credits": "Performers and co-creators: Yoel Peled, Maya Landsman, Ariel Sereni Brown. Dramaturgy: Nir Shauloff. Stage design: Ariel Sereni Brown and Uri Zamir. Lighting: Omer Sheizaf. Original music: Or Rimmer. Sound design: Marco Milevski Tomasin. Costume: Lilla Rome Wieselberg. Mechanism and space design: Amit Drori. Construction: TechPoetry – Hazira. Mask design: Noa Etgar. Production: Shira Sendik"
+    },
+    {
+      "title": "Black Hole Legion",
+      "year": "2021",
+      "photo": "/images/black-hole-legion.jpg",
+      "photo_description": "Cybergoth with red braids and a glowing mask, subtitle: I am dead",
+      "focus": "center",
+      "front": true,
+      "text": "Four cybergoth teens on the foothills of Uummannaq mountain.",
+      "place": "Short film, 12 min, with Jonathan Omer Mizrahi",
+      "links": [
+        {
+          "label": "trailer 1:05",
+          "url": "https://vimeo.com/689645814/048830df7c"
+        }
+      ],
+      "credits": "Concept, direction, production and editing: Jonathan Omer Mizrahi, Ariel Sereni Brown. Starring: Ruth Sørensen, Jane Sakæussen, Miannguaq Jensen, Heidinnguaq Jensen. Script and costumes: the cast, Jonathan Omer Mizrahi, Ariel Sereni Brown. Commissioned by: Uummannaq Polar Institute, Sydhavn Theater. Camera: Jonathan Omer Mizrahi. VFX: Philipp Theiss. Color grading: Quimu Casalprim. Sound recording: Martin Andersen. Original music: Anh Chi Trinh. Sound mix: Judith Nordbrock. World premiere: Nuuk International Film Festival"
+    },
+    {
+      "title": "Hostage Iceberg X",
+      "year": "2020",
+      "photo": "/images/hostage-iceberg-x.jpg",
+      "photo_description": "A table of maps, ship drawings and small wooden boxes",
+      "focus": "center",
+      "front": false,
+      "text": "A LARP to transport a massive iceberg across the Arctic Ocean.",
+      "place": "P44, Copenhagen, with Jonathan Omer Mizrahi",
+      "links": [],
+      "credits": ""
+    },
+    {
+      "title": "Kaunas Wi-Fi",
+      "year": "2019",
+      "photo": "/images/kaunas-wi-fi.jpg",
+      "photo_description": "A figure with a green box for a head asleep on a mattress",
+      "focus": "right",
+      "front": false,
+      "text": "A TEMPLE WITH A MYSTERIOUS PRINTER.",
+      "place": "Kaunas National Theatre",
+      "links": [],
+      "credits": ""
+    },
+    {
+      "title": "Zula 2000",
+      "year": "2018",
+      "photo": "/images/zula-2000.jpg",
+      "photo_description": "A performer in a cycling jersey eating ice cream in the dark",
+      "focus": "center",
+      "front": false,
+      "text": "The sea, the breeze, and a tunnel.",
+      "place": "Akko Theatre Festival",
+      "links": [
+        {
+          "label": "video 5:30",
+          "url": "https://vimeo.com/319171118"
+        }
+      ],
+      "credits": "Creators: Ariel Sereni Brown and Maya Landsmann. Dramaturgy: Jason Danino Holt. Stage design: Uri Zamir and Omer Sheizaf. Lighting: Omer Sheizaf. Original music and sound design: Yuval Goren. Video: Or Tobias. Production: Ella Weinberg"
+    }
+  ]
+}
