@@ -120,6 +120,17 @@
       "year": "2018",
       "photo": "/images/zula-2000.jpg",
       "photo_description": "A performer in a cycling jersey eating ice cream in the dark",
+      "more_photos": [
+        {
+          "photo": "/images/Screenshot (14).png"
+        },
+        {
+          "photo": "/images/Screenshot (13).png"
+        },
+        {
+          "photo": "/images/Screenshot (12)-1.png"
+        }
+      ],
       "front": false,
       "text": "The sea, the breeze, and a tunnel.",
       "place": "Akko Theatre Festival",
