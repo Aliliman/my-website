@@ -37,6 +37,17 @@ content:
           - name: photo_description
             label: Photo description (for blind visitors)
             type: string
+          - name: more_photos
+            label: More photos (add as many as you like)
+            type: object
+            list: true
+            fields:
+              - name: photo
+                label: Photo
+                type: image
+              - name: description
+                label: Description (for blind visitors)
+                type: string
           - name: layout
             label: Layout (paste it here from your drag page)
             type: string
