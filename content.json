@@ -8,7 +8,7 @@
       "year": "2024",
       "photo": "/images/distant-metal.jpg",
       "photo_description": "A figure in the dark, red light and smoke behind",
-      "layout": "photo 34.5 2.4 33 1 | text 70.8 2.4 22.9 0.64 | place 34.5 18.3 16.5 0.8 | media1 34.5 22.4 33 1 | credits 34.5 41 33 1",
+      "layout": "photo 24.3 0 33 1 | text 0 0 22.7 0.64 | place 24.3 14.2 16.5 0.8 | media1 24.3 18.7 33 1 | credits 24.3 39.3 33 1",
       "photo_size": "small",
       "photo_place": "center",
       "front": false,
