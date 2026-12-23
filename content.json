@@ -4,6 +4,13 @@
   "email": "arielbrown14@gmail.com",
   "works": [
     {
+      "title": "The International Cake",
+      "year": "2025",
+      "photo": "/images/web_8-1024x683.jpg",
+      "front": false,
+      "text": "An Israeli artist searches for a place in the international art world. In the forests of the north, a Swedish artist appears, offering mentorship on the path to success. This encounter leads to a meeting with a Palestinian artist at a gas station. An artistic proposition is put forward.\nMeanwhile, a frog watches, learns, and makes its way into the strange and fascinating world of art.\n\nNo actors, no stage, no set, no objects. Only text, handwritten in red marker on a paper scroll.\nA miniature theatre of words falling through a tiny frame, a political allegory in ruins."
+    },
+    {
       "title": "Distant Metal",
       "year": "2024",
       "photo": "/images/distant-metal.jpg",
