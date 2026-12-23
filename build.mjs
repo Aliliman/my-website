@@ -215,4 +215,6 @@ writeFileSync('dist/edit.html', edit);
 works.forEach((w, i) => writeFileSync(`dist/${w.id}.html`, show(w, i)));
 // Old Squarespace addresses that changed
 writeFileSync('dist/_redirects', '/new-page-1 / 301\n/hostage-icberg-x /hostage-iceberg-x 301\n');
+// Keeps the .pages.dev test address out of Google. The real domain is not affected.
+writeFileSync('dist/_headers', 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n');
 console.log(`Built ${works.length} show pages`);
