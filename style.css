@@ -1,6 +1,5 @@
 :root{color-scheme:dark;--bg:#000;--ink:#d6d6d6;--red:#ff3b2f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow-x:clip}
 a{color:var(--red)}
 a:hover,a:focus-visible{background:var(--red);color:#000;outline:0}
@@ -8,7 +7,6 @@ h1,h2{font-size:1em;font-weight:400;margin:0}
 p{margin:0}
 header,section,footer{padding:16px}
 hr{border:0;border-top:1px solid #555;margin:12px 0}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 
 header{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
@@ -23,8 +21,20 @@ h1{font-size:clamp(22px,2.6vw,36px);line-height:1.2;overflow-wrap:anywhere}
 
 
 section{padding-block:0 72px}
-section>img{display:block;width:100%;max-height:92svh;object-fit:contain;object-position:left;margin-bottom:12px}
+section img{display:block;width:100%;height:auto;max-height:92svh;object-fit:contain;object-position:left;margin-bottom:12px}
 section h2{color:#fff}
 section p,details{max-width:68ch}
 summary{cursor:pointer;color:var(--red);width:max-content;padding:6px 0}
 summary:hover,summary:focus-visible{background:var(--red);color:#000;outline:0}
+
+/* photo size and place */
+.box{width:min(var(--w),calc(92svh*var(--r,9)));min-width:min(100%,34ch)}
+.small{--w:33%}.medium{--w:60%}.large{--w:100%}
+.center{margin-inline:auto}.right{margin-left:auto}
+@media(max-width:760px){.small{--w:60%}.medium{--w:80%}}
+
+/* show pages */
+.path,.foot{padding:16px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.foot hr{width:100%;margin:0 0 4px}
+.foot a{padding:8px 0}
