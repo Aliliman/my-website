@@ -37,13 +37,16 @@ content:
           - name: photo_description
             label: Photo description (for blind visitors)
             type: string
+          - name: layout
+            label: Layout (paste it here from your drag page)
+            type: string
           - name: photo_size
-            label: Photo size
+            label: Photo size (not used if you have a layout)
             type: select
             options:
               values: [small, medium, large]
           - name: photo_place
-            label: Photo place on the page
+            label: Photo place (not used if you have a layout)
             type: select
             options:
               values: [left, center, right]
