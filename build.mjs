@@ -42,7 +42,7 @@ const picture = w => {
 const WIDTH = { small: 'small', medium: 'medium', large: 'large' };
 const box = w => {
   w.dim = w.photo ? size(w.photo) : null;
-  const place = ['center', 'right'].includes(w.photo_place) ? w.photo_place : 'left';
+  const place = ['left', 'right'].includes(w.photo_place) ? w.photo_place : 'center';
   return `<div class="box ${WIDTH[w.photo_size] || 'large'} ${place}"${w.dim ? ` style="--r:${(w.dim[0] / w.dim[1]).toFixed(3)}"` : ''}>`;
 };
 
@@ -61,6 +61,47 @@ const link = id => esc(encodeURI('/' + id));
 
 const list = works.map(w =>
   `<a href="${link(w.id)}"${data(w)}><span>${esc(w.name)}/</span><span>${esc(w.year)}</span></a>`).join('\n');
+
+// Turns a video or music address (or a pasted embed code) into a player.
+const BANDCAMP = { 'besedergamoor.bandcamp.com/album/water-boy-and-the-water-ost': 'album=1514456915' };
+const PLAYERS = /(^|\.)(vimeo\.com|youtube\.com|youtube-nocookie\.com|bandcamp\.com|soundcloud\.com|spotify\.com)$/;
+const player = raw => {
+  const code = String(raw || '').trim();
+  const pasted = code.match(/<iframe[^>]*\ssrc=["']([^"']+)/i);
+  let u;
+  try { u = new URL((pasted ? pasted[1] : code).replace(/&amp;/g, '&').replace(/^\/\//, 'https://')); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol)) return null;
+  const host = u.hostname.replace(/^(www|m)\./, ''), p = u.pathname;
+  const film = src => ({ kind: 'film', src }), sound = (src, h) => ({ kind: 'sound', src, h });
+  let m;
+  if (host === 'vimeo.com' && (m = p.match(/(?:^|\/)(\d{6,})(?:\/([0-9a-f]+))?\/?$/))) {
+    const h = m[2] || u.searchParams.get('h');
+    return film(`https://player.vimeo.com/video/${m[1]}${h ? `?h=${encodeURIComponent(h)}` : ''}`);
+  }
+  if (host === 'youtu.be' || host === 'youtube.com' || host === 'music.youtube.com') {
+    const id = host === 'youtu.be' ? p.slice(1) : u.searchParams.get('v') || (p.match(/^\/(?:shorts|live|embed)\/([^/]+)/) || [])[1];
+    if (/^[\w-]{11}$/.test(id || '')) return film(`https://www.youtube-nocookie.com/embed/${id}`);
+  }
+  if (host === 'open.spotify.com' && (m = p.match(/(track|album|playlist|episode|show|artist)\/(\w+)/)))
+    return sound(`https://open.spotify.com/embed/${m[1]}/${m[2]}`, 152);
+  if (host === 'soundcloud.com' && p.length > 1)
+    return sound(`https://w.soundcloud.com/player/?url=${encodeURIComponent(u.origin + p + u.search)}&color=%23ff3b2f`, 166);
+  if (host.endsWith('bandcamp.com')) {
+    const id = BANDCAMP[host + p.replace(/\/$/, '')] || (p.match(/\/((?:album|track)=\d+)/) || [])[1];
+    if (id) return sound(`https://bandcamp.com/EmbeddedPlayer/${id}/size=large/bgcol=000000/linkcol=ff3b2f/tracklist=false/artwork=small/transparent=true/`, 120);
+  }
+  if (/\.(mp4|webm)$/i.test(p)) return { kind: 'file', tag: 'video', src: u.href };
+  if (/\.(mp3|wav|ogg)$/i.test(p)) return { kind: 'file', tag: 'audio', src: u.href };
+  if (pasted && PLAYERS.test(u.hostname)) return u.hostname.includes('soundcloud') || u.hostname.includes('spotify') ? sound(u.href, 166) : film(u.href);
+  return null;
+};
+const link1 = l => {
+  const url = /^https?:\/\//i.test(l.url || '') ? l.url.trim() : '';
+  const x = player(l.url), text = url && `<p><a href="${esc(url)}">${esc(l.label || url)}</a></p>\n`;
+  if (!x) return text;
+  if (x.kind === 'file') return `<${x.tag} class="${x.tag}" controls preload="metadata" src="${esc(x.src)}"></${x.tag}>\n${text}`;
+  return `<iframe class="${x.kind}" src="${esc(x.src)}"${x.h ? ` height="${x.h}"` : ''} title="${esc(l.label || 'player')}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>\n${text}`;
+};
 
 const root = slug(site.name);
 
@@ -91,9 +132,7 @@ const show = (w, i) => {
 <section>
 ${box(w)}
 ${picture(w)}
-${line(w.text)}${line([w.place, w.year].filter(Boolean).join(', '))}${(w.links || [])
-  .filter(l => l && /^https?:\/\//i.test(l.url || ''))
-  .map(l => `<p><a href="${esc(l.url)}">${esc(l.label || l.url)}</a></p>\n`).join('')}${
+${line(w.text)}${line([w.place, w.year].filter(Boolean).join(', '))}${(w.links || []).filter(Boolean).map(link1).join('')}${
   w.credits ? `<details><summary>credits</summary>${esc(w.credits).replace(/\n/g, '<br>')}</details>` : ''}
 </div>
 </section>

@@ -38,3 +38,7 @@ summary:hover,summary:focus-visible{background:var(--red);color:#000;outline:0}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 .foot hr{width:100%;margin:0 0 4px}
 .foot a{padding:8px 0}
+
+/* players */
+iframe,video,audio{display:block;width:100%;border:0;margin:16px 0 4px}
+.film,.video{aspect-ratio:16/9;max-width:calc(88svh*16/9);background:#111}
