@@ -37,8 +37,13 @@ content:
           - name: photo_description
             label: Photo description (for blind visitors)
             type: string
-          - name: focus
-            label: Which side of the photo matters
+          - name: photo_size
+            label: Photo size
+            type: select
+            options:
+              values: [small, medium, large]
+          - name: photo_place
+            label: Photo place on the page
             type: select
             options:
               values: [left, center, right]
@@ -52,7 +57,7 @@ content:
             label: Place
             type: string
           - name: links
-            label: Links (video, music)
+            label: Videos and music
             type: object
             list: true
             fields:
@@ -60,8 +65,13 @@ content:
                 label: Name
                 type: string
               - name: url
-                label: Address (starts with https)
+                label: Link to the video or music (or its embed code)
                 type: string
           - name: credits
             label: Credits
             type: text
+          - name: focus
+            label: (Pixel picture on the front page only) which part to show
+            type: select
+            options:
+              values: [left, center, right]
