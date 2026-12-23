@@ -1,0 +1,67 @@
+media:
+  input: images
+  output: /images
+content:
+  - name: website
+    label: My website
+    type: file
+    path: content.json
+    fields:
+      - name: name
+        label: Your name
+        type: string
+      - name: about
+        label: About
+        type: text
+      - name: email
+        label: Email
+        type: string
+      - name: works
+        label: Works
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: year
+            label: Year
+            type: string
+          - name: photo
+            label: Photo
+            type: image
+          - name: photo_description
+            label: Photo description (for blind visitors)
+            type: string
+          - name: focus
+            label: Which side of the photo matters
+            type: select
+            options:
+              values: [left, center, right]
+          - name: front
+            label: Use as the front picture
+            type: boolean
+          - name: text
+            label: Text (keep it short)
+            type: text
+          - name: place
+            label: Place
+            type: string
+          - name: links
+            label: Links (video, music)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Name
+                type: string
+              - name: url
+                label: Address (starts with https)
+                type: string
+          - name: credits
+            label: Credits
+            type: text
