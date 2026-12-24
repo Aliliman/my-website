@@ -7,6 +7,7 @@
       "title": "Rush",
       "year": "2026",
       "photo": "/images/Screenshot (308).png",
+      "hover_inside": false,
       "more_photos": [
         {
           "photo": "/images/Screenshot (309).png"
@@ -17,30 +18,35 @@
       ],
       "layout": "text 20 48.1 60 1 | photo 20 12.5 60 1 | place 20 133.7 4 1 | photo2 20 62.1 60 1 | photo3 20 99.8 60 1",
       "front": false,
-      "text": "A gigantic shadow casts itself over the sea, hovers over the shore, and glides silently into the zone. Not far away, in a theatre, the lights are still on. There she stands, after a career that has lasted almost a lifetime. Until one day, she decides to step down from the stage.\n\nOutside, she meets an interesting bunch, led by a charming boy named Pinocchio. They invite her to join them on a journey."
+      "text": "A gigantic shadow casts itself over the sea, hovers over the shore, and glides silently into the zone. Not far away, in a theatre, the lights are still on. There she stands, after a career that has lasted almost a lifetime. Until one day, she decides to step down from the stage.\n\nOutside, she meets an interesting bunch, led by a charming boy named Pinocchio. They invite her to join them on a journey.",
+      "text_fold": false
     },
     {
       "title": "The International Cake",
       "year": "2025",
       "photo": "/images/web_8-1024x683.jpg",
+      "hover_inside": false,
       "more_photos": [
         {
           "photo": "/images/vlcsnap-2026-06-22-17h29m48s378.png"
         }
       ],
       "front": false,
-      "text": "An Israeli artist searches for a place in the international art world. In the forests of the north, a Swedish artist appears, offering mentorship on the path to success. This encounter leads to a meeting with a Palestinian artist at a gas station. An artistic proposition is put forward.\nMeanwhile, a frog watches, learns, and makes its way into the strange and fascinating world of art.\n\nNo actors, no stage, no set, no objects. Only text, handwritten in red marker on a paper scroll.\nA miniature theatre of words falling through a tiny frame, a political allegory in ruins."
+      "text": "An Israeli artist searches for a place in the international art world. In the forests of the north, a Swedish artist appears, offering mentorship on the path to success. This encounter leads to a meeting with a Palestinian artist at a gas station. An artistic proposition is put forward.\nMeanwhile, a frog watches, learns, and makes its way into the strange and fascinating world of art.\n\nNo actors, no stage, no set, no objects. Only text, handwritten in red marker on a paper scroll.\nA miniature theatre of words falling through a tiny frame, a political allegory in ruins.",
+      "text_fold": false
     },
     {
       "title": "Distant Metal",
       "year": "2024",
       "photo": "/images/distant-metal.jpg",
       "photo_description": "A figure in the dark, red light and smoke behind",
+      "hover_inside": false,
       "layout": "photo 24.3 0 33 1 | text 0 0 22.7 0.64 | place 24.3 14.2 16.5 0.8 | media1 24.3 18.7 33 1 | credits 24.3 39.3 33 1",
       "photo_size": "small",
       "photo_place": "center",
       "front": false,
       "text": "A landscape musical\n\n\n\nSome Unkown Repertoires \nA Rainfall/ \nA Haze/ \nA Snowfall/ \nA Thunderstorm/ \nA Sandstorm/ \nA Wildfire/ \nA Police car approaching  the tent from far away/ \nA chain of Rapidly mov- ing clouds/ \nA Spontaneous Floral  Bloom/ \nA Sudden Tree Branch  Fall/ \nA group of tourists  crossing the frame/ \nA group of tourists  crossing the frame and  stopping to gaze at the  audience/  \nA group of tourists cross- ing the frame, stopping  to gaze at the audience  while a Policemen inter- rupt the performance,  handing over a fine for an  unauthorized gathering/ \nA Ground Movement/ \nA Swarm of Butterflies  or Dragonflies/ \nA swift of Fragrance  from a nearby swamp/ \nA cloud of Fog or Mist  Enveloping the audi- ence/ \nA Fall of Leaves or flow- ers/  \nA Distant sound from a  msuic Festival/ \nA Bird Migration/ \nA Drone hovering over  the show/ \nA commercial Airplane  crossing the skies/ \nA Military jet flying by/ \nA UFO hanging in mid  air/ \nA group of children  playing ball/ \nA clan of wolves or jack- als feeding on leftovers/ \nA group of Farmers  working the fields/ \nA power generator shut- ting down unexpected- ly/ An Animal call from be- hind/ A sudden wind breeze/ A policemen collecting  \npeppermint/ \nA mosquito landing on  one of the spectator’s  forehead/ \nA bug crawling up a  spectator’s arm/ \nA spider nesting inside  of a spectator’s shoe/ \nA Pillar of smoke aris- ing from behind the tree  line/ \nA Neighbor offering the  performers a place to  sleep/ \nA girl playing with her  bunny/ \nA Father and sun going  out to hunt/ \nA teenage couple mak- ing out/ \nA group of hippies  pitching a tent/ \nA bulldozer collecting  sand or rock from the  foothills of the moun- tain/ \nA mad neighbor coming  to shut down the power  generator/ \nA bird landing on the  front frame/ \nA man walking his dog/ \nA nylon bag flying in the  wind/\n",
+      "text_fold": false,
       "place": "Ongoing, Studio Saint Remy",
       "links": [
         {
@@ -56,7 +62,9 @@
       "year": "2023",
       "photo": "/images/city-city-bang-bang.jpg",
       "photo_description": "Hand-painted coloured letters on a white wall",
+      "hover_inside": false,
       "front": false,
+      "text_fold": false,
       "place": "Ta’ar Gallery",
       "credits": "Curators: Omer Sheizaf and Yoav Weinfeld",
       "focus": "center"
@@ -66,8 +74,11 @@
       "year": "2022",
       "photo": "/images/water-boy.jpg",
       "photo_description": "Two hand-held masks poking through a green theater curtain",
+      "frame": "39.4 20.5 59.2",
+      "hover_inside": false,
       "front": false,
       "text": "A tiny puppet theater without puppets.",
+      "text_fold": false,
       "place": "Hazira Performance Art Arena",
       "links": [
         {
@@ -83,8 +94,10 @@
       "year": "2021",
       "photo": "/images/black-hole-legion.jpg",
       "photo_description": "Cybergoth with red braids and a glowing mask, subtitle: I am dead",
+      "hover_inside": false,
       "front": true,
       "text": "Four cybergoth teens on the foothills of Uummannaq mountain.",
+      "text_fold": false,
       "place": "Short film, 12 min, with Jonathan Omer Mizrahi",
       "links": [
         {
@@ -100,8 +113,10 @@
       "year": "2020",
       "photo": "/images/hostage-iceberg-x.jpg",
       "photo_description": "A table of maps, ship drawings and small wooden boxes",
+      "hover_inside": false,
       "front": false,
       "text": "A LARP to transport a massive iceberg across the Arctic Ocean.",
+      "text_fold": false,
       "place": "P44, Copenhagen, with Jonathan Omer Mizrahi",
       "focus": "center"
     },
@@ -110,8 +125,10 @@
       "year": "2019",
       "photo": "/images/kaunas-wi-fi.jpg",
       "photo_description": "A figure with a green box for a head asleep on a mattress",
+      "hover_inside": false,
       "front": false,
       "text": "A TEMPLE WITH A MYSTERIOUS PRINTER.",
+      "text_fold": false,
       "place": "Kaunas National Theatre",
       "focus": "right"
     },
@@ -120,6 +137,7 @@
       "year": "2018",
       "photo": "/images/zula-2000.jpg",
       "photo_description": "A performer in a cycling jersey eating ice cream in the dark",
+      "hover_inside": false,
       "more_photos": [
         {
           "photo": "/images/Screenshot (14).png"
@@ -131,6 +149,7 @@
       "layout": "photo 26.5 12 46.9 1 | text 26.6 43 46.8 1 | place 26.5 125.7 17 1 | photo2 26.5 67.3 46.9 1 | photo3 26.5 99.3 46.9 1 | media1 26.5 132.1 46.8 1 | credits 26.6 158.5 35 1",
       "front": false,
       "text": "Amid threats and censorship of performances at the Akko Festivals in recent years, Ariel Brown and Maya Landsmann arrived at the Akko Festival for Alternative Theatre with an attempt to transform the Crusader fortress into an underground metal festival, funded by Strauss ice cream. Very soon, this experiment turned into a theatrical conspiracy plot involving the Museum of the Underground Prisoners, managed by the Israeli Ministry of Defense. Through the lens of a drone launched from the stage, the audience and the show are transformed into tiny dots within a much bigger picture: the city of Akko itself, with its oppressed past, its troubled present and a future looming on the horizon, shaped by ambitious and deeply questionable real-estate development plan.\n",
+      "text_fold": false,
       "place": "Akko Theatre Festival",
       "links": [
         {
