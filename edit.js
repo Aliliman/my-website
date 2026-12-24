@@ -5,7 +5,7 @@
   const saved = show.dataset.layout.trim();
   const key = 'layout:' + location.pathname;
   const r = n => Math.round(n * 10) / 10;
-  const isText = i => !i.el.querySelector('img,iframe,video,audio');
+  const isText = i => !!i.el.querySelector('details') || !i.el.querySelector('img,iframe,video,audio');
 
   const css = document.createElement('style');
   css.textContent = `
@@ -50,7 +50,7 @@
     // text boxes start only as wide as their words, so they can move sideways straight away
     if (!saved) for (const i of items) if (isText(i)) {
       i.el.style.width = 'max-content';
-      i.w = i.name === 'credits' ? 35 : Math.min(i.w, 50, Math.ceil(i.el.offsetWidth / wide * 100) + 1);
+      i.w = i.name === 'credits' || i.name === 'music' ? 35 : Math.min(i.w, 50, Math.ceil(i.el.offsetWidth / wide * 100) + 1);
       i.el.style.width = '';
     }
     const start = read(saved), text = () => [...items].sort((a, b) => a.z - b.z)

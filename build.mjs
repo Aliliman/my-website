@@ -118,16 +118,49 @@ const words = w => {
   return `<details><summary>${esc(label || 'text')}</summary>${esc(inside).replace(/\n/g, '<br>')}</details>`;
 };
 
-// The movable pieces of a show page: [name, html]
-const pieces = w => [
+// Music has its own place: a button like the credits, with the players inside.
+const isSound = l => { const x = player(l?.url); return !!x && (x.kind === 'sound' || x.tag === 'audio'); };
+const music = w => {
+  const all = [...(w.music || []), ...(w.links || []).filter(isSound)].filter(l => l && l.url).map(media).filter(Boolean);
+  return all.length ? `<details class="music"><summary>${esc(String(w.music_button || '').trim() || 'music')}</summary>${all.join('\n')}</details>` : '';
+};
+
+// Everything there is to look at in a show: [name, html]
+const views = w => [
   ['photo', picture(w.photo, w.photo_description)],
-  ['text', words(w)],
-  ['place', line([w.place, w.year].filter(Boolean).join(', '))],
   ...(w.more_photos || []).filter(p => p && p.photo).map((p, i) => [`photo${i + 2}`, picture(p.photo, p.description)]),
   ['cover', w.hover_photo && w.hover_inside ? picture(w.hover_photo, w.photo_description) : ''],
-  ...(w.links || []).filter(Boolean).map((l, i) => [`media${i + 1}`, media(l)]),
-  ['credits', w.credits ? `<details><summary>credits</summary>${esc(w.credits).replace(/\n/g, '<br>')}</details>` : ''],
+  ...(w.links || []).map((l, i) => [`media${i + 1}`, l && !isSound(l) ? media(l) : '']),
 ].filter(p => p[1]);
+const isLink = html => html.startsWith('<p>');
+
+// One at a time, with an arrow that only goes forward and comes round to the first again.
+// Shows arranged by hand stay as they are, until the form says otherwise.
+const loops = w => {
+  const n = views(w).filter(p => !isLink(p[1])).length;
+  return n > 1 && (w.gallery ? w.gallery === 'one at a time' : !String(w.layout || '').trim() || /(^|\|)\s*loop\s/.test(w.layout));
+};
+const loop = w => {
+  const all = views(w).filter(p => !isLink(p[1])).map(p => p[1]), dim = w.photo && size(w.photo), r = Math.min(1.78, Math.max(1.25, dim ? dim[0] / dim[1] : 1.6));
+  return `<div class="loop" style="--r:${r.toFixed(3)}"><div class="window">
+${all.map((h, i) => `<div class="slide${i ? '' : ' on'}">${/^<(iframe|video)/.test(h) ? `<template>${h}</template>` : h}</div>`).join('\n')}
+</div><button class="next" type="button" aria-label="Next picture">&rarr;</button></div>`;
+};
+
+// The movable pieces of a show page: [name, html]
+const pieces = w => {
+  const on = loops(w), all = views(w), rest = all.filter(p => p[0] !== 'photo');
+  return [
+    ...(on ? [['loop', loop(w)]] : all.filter(p => p[0] === 'photo')),
+    ['text', words(w)],
+    ['place', line([w.place, w.year].filter(Boolean).join(', '))],
+    ...(on ? rest.filter(p => isLink(p[1])) : rest),
+    ['music', music(w)],
+    ['credits', w.credits ? `<details><summary>credits</summary>${esc(w.credits).replace(/\n/g, '<br>')}</details>` : ''],
+  ].filter(p => p[1]);
+};
+// A layout made before the loop was switched on has no place for it, so it waits until a new one is made.
+const layoutOf = w => loops(w) && !/(^|\|)\s*loop\s/.test(w.layout || '') ? '' : w.layout;
 
 // Layout made on the drag page, e.g. "photo 0 0 60 | text 62 3 30 1.5" (left, top, width, text size)
 const readLayout = v => {
@@ -142,9 +175,9 @@ const readLayout = v => {
 const item = ([name, html], l) =>
   `<div class="item" data-name="${name}"${l ? ` style="--x:${l.x};--y:${l.y};--w:${l.width};--s:${l.size};z-index:${l.z}"` : ''}>${html.trim()}</div>`;
 const body = w => {
-  const all = pieces(w), at = readLayout(w.layout);
+  const all = pieces(w), at = readLayout(layoutOf(w));
   const placed = all.filter(p => at.has(p[0])).sort((a, b) => at.get(a[0]).y - at.get(b[0]).y || at.get(a[0]).x - at.get(b[0]).x);
-  const open = box(w);
+  const open = loops(w) ? '<div class="loopbox">' : box(w);
   if (!placed.length) return `${open}\n${all.map(p => item(p)).join('\n')}\n</div>`;
   const rest = all.filter(p => !at.has(p[0]));
   return `<div class="stage">\n${placed.map(p => item(p, at.get(p[0]))).join('\n')}\n</div>${
@@ -177,14 +210,14 @@ const path = name => `<div class="path">
 const show = (w, i) => {
   const next = works[(i + 1) % works.length];
   return shell(`${w.title} — ${site.name}`, w.text || site.about, `${path(w.name)}
-<section id="show" data-layout="${esc(w.layout)}" data-title="${esc(w.title)}">
+<section id="show" data-layout="${esc(layoutOf(w))}" data-title="${esc(w.title)}">
 ${body(w)}
 </section>
 <nav class="foot">
 <hr>
 <a href="/">../</a>${next !== w ? `
 <a href="${link(next.id)}">next: ${esc(next.name)}/</a>` : ''}
-</nav>
+</nav>${loops(w) ? '\n<script src="/loop.js"></script>' : ''}
 <script>if(location.hash==='#edit'){const s=document.createElement('script');s.src='/edit.js';document.body.append(s)}</script>`);
 };
 
@@ -238,7 +271,7 @@ const lost = shell('404', '', `${path('404')}
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 cpSync('images', 'dist/images', { recursive: true });
-for (const f of ['style.css', 'pixels.js', 'edit.js', 'frame.js']) cpSync(f, `dist/${f}`);
+for (const f of ['style.css', 'pixels.js', 'edit.js', 'frame.js', 'loop.js']) cpSync(f, `dist/${f}`);
 writeFileSync('dist/index.html', home);
 writeFileSync('dist/about.html', about);
 writeFileSync('dist/404.html', lost);

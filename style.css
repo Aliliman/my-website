@@ -89,3 +89,21 @@ iframe,video,audio{color-scheme:light;display:block;width:100%;border:0;margin:1
 #framing .go{background:var(--red);color:#000;border-color:var(--red)}
 #say{flex:1 1 100%}
 @media(max-width:760px){#framing{grid-template-columns:minmax(0,1fr)}#works{display:flex;flex-wrap:wrap}#result{height:300px;justify-self:center}#framing #whole{max-height:50svh}}
+
+/* one picture at a time */
+.loopbox{width:min(100%,960px,calc((100svh - 250px)*1.7));min-width:min(100%,34ch);margin-inline:auto}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;margin-bottom:12px}
+.stage .loop{margin:0}
+.window{position:relative;aspect-ratio:var(--r);overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;place-items:center;visibility:hidden}
+.slide.on,.slide.out{visibility:visible}
+.loop .slide :is(img,iframe,video){width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:contain;object-position:center}
+.loop .slide .film{height:auto;max-height:100%}
+.next{width:44px;height:88px;border:0;padding:0;background:none;color:var(--red);font-family:inherit;font-size:30px;line-height:1;cursor:pointer}
+.next:hover,.next:focus-visible{background:var(--red);color:#000;outline:0}
+.moved .slide.on{animation:come .45s cubic-bezier(.3,0,.2,1)}
+.moved .slide.out{animation:go .45s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes come{from{transform:translateX(100%)}}
+@keyframes go{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.moved .slide.on{animation:none}.slide.out{visibility:hidden}}
+.music iframe{min-width:min(100%,300px);max-width:700px;margin:8px 0}
