@@ -57,6 +57,11 @@ content:
               - name: description
                 label: Description (for blind visitors)
                 type: string
+          - name: gallery
+            label: Photos and videos (empty means one at a time, unless you made a layout)
+            type: select
+            options:
+              values: [one at a time, all on the page]
           - name: layout
             label: Layout (paste it here from your drag page)
             type: string
@@ -86,7 +91,7 @@ content:
             label: Place
             type: string
           - name: links
-            label: Videos and music
+            label: Videos
             type: object
             list: true
             fields:
@@ -94,8 +99,22 @@ content:
                 label: Name
                 type: string
               - name: url
-                label: Link to the video or music (or its embed code)
+                label: Link to the video (or its embed code)
                 type: string
+          - name: music
+            label: Music (opens like the credits)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Name
+                type: string
+              - name: url
+                label: Link to the music (or its embed code)
+                type: string
+          - name: music_button
+            label: Name of the music button (leave empty for "music")
+            type: string
           - name: credits
             label: Credits
             type: text
