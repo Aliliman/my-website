@@ -46,7 +46,7 @@ const box = w => {
   return `<div class="box ${WIDTH[w.photo_size] || 'large'} ${place}"${w.dim ? ` style="--r:${(w.dim[0] / w.dim[1]).toFixed(3)}"` : ''}>`;
 };
 
-const seen = new Set(['about', 'edit', 'index', '404', 'images']);
+const seen = new Set(['about', 'edit', 'frame', 'index', '404', 'images', 'news']);
 for (const w of works) {
   const base = slug(w.title) || 'work';
   w.name = base;
@@ -55,12 +55,17 @@ for (const w of works) {
   seen.add(w.id);
 }
 const line = v => v ? `<p>${esc(v).replace(/\n/g, '<br>')}</p>\n` : '';
-const data = w => w.photo ? ` data-photo="${src(w.photo)}" data-focus="${esc(w.focus || 'center')}"` : '';
+const shown = w => w.hover_photo || w.photo;
+const data = w => shown(w) ? ` data-photo="${src(shown(w))}" data-focus="${esc(w.focus || 'center')}" data-frame="${esc(w.frame)}"` : '';
+
+// A colour for every work. Counted from the oldest, so adding a work on top leaves the others as they are.
+const PALETTE = ['#ff3b2f', '#ffd60a', '#2ee66b', '#3aa0ff', '#ff5ec4', '#ff8a1f', '#19e3e3', '#b388ff', '#c6ff3d', '#ff9e9e', '#6f8bff', '#ffc37a'];
+works.forEach((w, i) => { const n = works.length - 1 - i; w.color = PALETTE[n] || `hsl(${Math.round(n * 137.5 % 360)} 90% 66%)`; });
 
 const link = id => esc(encodeURI('/' + id));
 
 const list = works.map(w =>
-  `<a href="${link(w.id)}"${data(w)}><span>${esc(w.name)}/</span><span>${esc(w.year)}</span></a>`).join('\n');
+  `<a href="${link(w.id)}" style="--c:${w.color}"${data(w)}><span>${esc(w.name)}/</span><span>${esc(w.year)}</span></a>`).join('\n');
 
 // Turns a video or music address (or a pasted embed code) into a player.
 const BANDCAMP = { 'besedergamoor.bandcamp.com/album/water-boy-and-the-water-ost': 'album=1514456915' };
@@ -103,12 +108,23 @@ const media = l => {
   return `<iframe class="${x.kind}" src="${esc(x.src)}"${x.h ? ` height="${x.h}"` : ''} title="${esc(l.label || 'player')}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
 };
 
+// The text, open on the page or folded behind a button like the credits.
+const words = w => {
+  const all = String(w.text || '').trim();
+  if (!all || !w.text_fold) return line(w.text);
+  const [first, ...more] = all.split('\n');
+  let label = String(w.text_button || '').trim(), inside = all;
+  if (!label && more.length && first.length <= 60) { label = first.trim(); inside = more.join('\n').trim(); }
+  return `<details><summary>${esc(label || 'text')}</summary>${esc(inside).replace(/\n/g, '<br>')}</details>`;
+};
+
 // The movable pieces of a show page: [name, html]
 const pieces = w => [
   ['photo', picture(w.photo, w.photo_description)],
-  ['text', line(w.text)],
+  ['text', words(w)],
   ['place', line([w.place, w.year].filter(Boolean).join(', '))],
   ...(w.more_photos || []).filter(p => p && p.photo).map((p, i) => [`photo${i + 2}`, picture(p.photo, p.description)]),
+  ['cover', w.hover_photo && w.hover_inside ? picture(w.hover_photo, w.photo_description) : ''],
   ...(w.links || []).filter(Boolean).map((l, i) => [`media${i + 1}`, media(l)]),
   ['credits', w.credits ? `<details><summary>credits</summary>${esc(w.credits).replace(/\n/g, '<br>')}</details>` : ''],
 ].filter(p => p[1]);
@@ -172,20 +188,20 @@ ${body(w)}
 <script>if(location.hash==='#edit'){const s=document.createElement('script');s.src='/edit.js';document.body.append(s)}</script>`);
 };
 
-const front = works.find(w => w.front && w.photo) || works.find(w => w.photo);
+const front = works.find(w => w.front && shown(w)) || works.find(shown);
 
-const home = shell(site.name, site.about, `<header>
+const home = shell(site.name, site.about, `<main class="home">
+<div class="centre">
 <div>
 <h1>Index of /${esc(root)}</h1>
-<hr>
 <nav id="ls">
 ${list}
-<a href="/about"><span>about.txt</span><span></span></a>
+<a href="/about" style="--c:#fff"><span>about.txt</span><span></span></a>
 </nav>
-<hr>
 </div>
-${front ? `<canvas id="eye" width="360" height="240"${data(front)} aria-hidden="true"></canvas>` : ''}
-</header>
+${front ? `<canvas id="eye" width="150" height="300"${data(front)} aria-hidden="true"></canvas>` : ''}
+</div>
+</main>
 <script src="/pixels.js"></script>`);
 
 const about = shell(`About — ${site.name}`, site.about, `${path('about.txt')}
@@ -199,8 +215,22 @@ ${line(site.about)}${site.email ? `<p><a href="mailto:${esc(site.email)}">${esc(
 
 const edit = shell('Edit', '', `<meta name="robots" content="noindex">
 ${path('edit')}
-<section><p>Pick a page, then drag things around.</p>
+<section><p><a href="/frame">Main page pictures: choose what goes in the frame</a></p>
+<p><br>Show pages: pick one, then drag things around.</p>
 ${works.map(w => `<p><a href="${link(w.id)}#edit">${esc(w.name)}/</a></p>`).join('\n')}</section>`);
+
+const frame = shell('Frame', '', `<meta name="robots" content="noindex">
+${path('frame')}
+<section id="framing">
+<div id="works">${works.filter(shown).map(w => `<button data-id="${esc(w.id)}" data-title="${esc(w.title)}"${data(w)} style="--c:${w.color}">${esc(w.name)}/</button>`).join('\n')}</div>
+<div id="photo"><img id="whole" alt="" draggable="false"><div id="cut"><div id="corner"></div></div></div>
+<canvas id="result" width="150" height="300"></canvas>
+<div id="tools"><label>how much fits in <input id="size" type="range" min="12" max="100" step=".5"></label>
+<button id="again">start over</button> <button id="copy" class="go">copy frame</button> <a href="https://app.pagescms.org" target="_blank" rel="noopener">open the form</a>
+<p id="say"></p></div>
+</section>
+<script src="/pixels.js"></script>
+<script src="/frame.js"></script>`);
 
 const lost = shell('404', '', `${path('404')}
 <section><p>Nothing here.</p><p><a href="/">../</a></p></section>`);
@@ -208,11 +238,12 @@ const lost = shell('404', '', `${path('404')}
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 cpSync('images', 'dist/images', { recursive: true });
-for (const f of ['style.css', 'pixels.js', 'edit.js']) cpSync(f, `dist/${f}`);
+for (const f of ['style.css', 'pixels.js', 'edit.js', 'frame.js']) cpSync(f, `dist/${f}`);
 writeFileSync('dist/index.html', home);
 writeFileSync('dist/about.html', about);
 writeFileSync('dist/404.html', lost);
 writeFileSync('dist/edit.html', edit);
+if (works.some(shown)) writeFileSync('dist/frame.html', frame);
 works.forEach((w, i) => writeFileSync(`dist/${w.id}.html`, show(w, i)));
 // Old Squarespace addresses that changed
 writeFileSync('dist/_redirects', '/new-page-1 / 301\n/hostage-icberg-x /hostage-iceberg-x 301\n');
