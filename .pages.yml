@@ -37,6 +37,15 @@ content:
           - name: photo_description
             label: Photo description (for blind visitors)
             type: string
+          - name: hover_photo
+            label: Main page picture (leave empty to use the photo above)
+            type: image
+          - name: frame
+            label: Picture frame (paste it here from your frame page)
+            type: string
+          - name: hover_inside
+            label: Show the main page picture inside the show's page too
+            type: boolean
           - name: more_photos
             label: More photos (add as many as you like)
             type: object
@@ -65,8 +74,14 @@ content:
             label: Use as the front picture
             type: boolean
           - name: text
-            label: Text (keep it short)
+            label: Text
             type: text
+          - name: text_fold
+            label: Fold the text behind a button, like the credits
+            type: boolean
+          - name: text_button
+            label: Name of that button (leave empty to use the first line, or "text")
+            type: string
           - name: place
             label: Place
             type: string
@@ -85,7 +100,7 @@ content:
             label: Credits
             type: text
           - name: focus
-            label: (Pixel picture on the front page only) which part to show
+            label: Main page picture - which part to show (not used if you have a frame)
             type: select
             options:
               values: [left, center, right]
